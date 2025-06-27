@@ -3,7 +3,7 @@ use warnings;
 
 package RT::Extension::PlayAttachmentMedia;
 
-our $VERSION = '0.01';
+our $VERSION = '1.00';
 
 RT->AddJavaScript('rt-extension-playattachmentmedia.js');
 RT->AddStyleSheets('rt-extension-playattachmentmedia.css');

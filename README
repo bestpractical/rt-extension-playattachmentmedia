@@ -25,7 +25,7 @@ DESCRIPTION
     $PlayAttachmentMediaAllowed config option below.
 
 RT VERSION
-    Works with RT 5
+    Works with RT 6.0
 
 INSTALLATION
     perl Makefile.PL
@@ -33,13 +33,13 @@ INSTALLATION
     make install
         May need root permissions
 
-    Edit your /opt/rt5/etc/RT_SiteConfig.pm
+    Edit your /opt/rt6/etc/RT_SiteConfig.pm
         Add this line:
 
             Plugin('RT::Extension::PlayAttachmentMedia');
 
     Clear your mason cache
-            rm -rf /opt/rt5/var/mason_data/obj
+            rm -rf /opt/rt6/var/mason_data/obj
 
     Restart your webserver
 
@@ -55,7 +55,7 @@ AUTHOR
     Best Practical Solutions, LLC <modules@bestpractical.com>
 
 LICENSE AND COPYRIGHT
-    This software is Copyright (c) 2024 by BPS
+    This software is Copyright (c) 2025 by BPS
 
     This is free software, licensed under:
 
