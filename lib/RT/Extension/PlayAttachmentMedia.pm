@@ -52,7 +52,7 @@ C<$PlayAttachmentMediaAllowed> config option below.
 
 =head1 RT VERSION
 
-Works with RT 5
+Works with RT 6.0
 
 =head1 INSTALLATION
 
@@ -66,7 +66,7 @@ Works with RT 5
 
 May need root permissions
 
-=item Edit your F</opt/rt5/etc/RT_SiteConfig.pm>
+=item Edit your F</opt/rt6/etc/RT_SiteConfig.pm>
 
 Add this line:
 
@@ -74,7 +74,7 @@ Add this line:
 
 =item Clear your mason cache
 
-    rm -rf /opt/rt5/var/mason_data/obj
+    rm -rf /opt/rt6/var/mason_data/obj
 
 =item Restart your webserver
 
@@ -96,7 +96,7 @@ Best Practical Solutions, LLC E<lt>modules@bestpractical.comE<gt>
 
 =head1 LICENSE AND COPYRIGHT
 
-This software is Copyright (c) 2024 by BPS
+This software is Copyright (c) 2025 by BPS
 
 This is free software, licensed under:
 
