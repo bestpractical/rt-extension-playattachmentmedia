@@ -15,24 +15,40 @@
             var type = _getMediaTypeForExtension(match[3]);
             if ( type.length > 0 ) {
                 if ( type.includes("audio") ) {
-                  element = jQuery('\
+                    element = jQuery('\
 <br />\
 <audio controls preload="metadata" style="zoom:80%;border-radius:3px;background-color:white;margin-bottom:3px;margin-top:3px;" > \
   <source src="' + href + '" type="' + type + '"> \
 </audio>');
                 }
                 else {
-                  element = jQuery('\
-<button type="button" class="btn play-attachment" data-toggle="modal" data-target="#playAttachmentMedia" data-modal-href="' + href + '" data-modal-type="' + type + '" > \
-  <span class="far fa-play-circle" alt="' + RT.I18N.Catalog.play_attachment + '" data-toggle="tooltip" data-placement="bottom" data-original-title="' + RT.I18N.Catalog.play_attachment + '"></span> \
-</button>');
-                  // set title attribute to take care of encoding
-                  element.attr('data-modal-title', match[2] + match[3]);
+                    element = jQuery('<a href="#" class="playAttachmentMedia" data-bs-toggle="modal" data-bs-target="#playAttachmentMedia" data-modal-href="' + href + '" data-modal-type="' + type + '">Play</a>');
+                    // set title attribute to take care of encoding
+                    element.attr('data-modal-title', match[2] + match[3]);
                 }
             }
         }
 
         return element;
+    };
+
+    let playIcon = '';
+    function loadPlayAttachmentMediaIcon() {
+        if ( playIcon.length == 0 ) {
+            jQuery.ajax({
+                url: "/Helpers/PlayAttachmentMediaIcon",
+                timeout: 10000, /* 10 seconds */
+                success: function (response) {
+                    if (response.ok) {
+                        playIcon = response.icon;
+                        jQuery('a.playAttachmentMedia').html(playIcon);
+                    }
+                },
+            });
+        }
+        else {
+            jQuery('a.playAttachmentMedia').html(playIcon);
+        }
     };
 
     var _typeForExt = {
@@ -67,9 +83,9 @@
     <div class="modal-content"> \
       <div class="modal-header"> \
         <h5 class="modal-title">Title</h5> \
-        <button type="button" class="close" style="background:#FFFFFF" data-dismiss="modal" aria-label="' + RT.I18N.Catalog.close + '"> \
+        <a href="javascript:void(0)" class="close" data-bs-dismiss="modal" aria-label="' + RT.I18N.Catalog.close + '"> \
           <span aria-hidden="true">&times;</span> \
-        </button> \
+        </a> \
       </div> \
       <div class="modal-body"> \
         <div id="playAttachmentMediaVideo"> \
@@ -79,7 +95,7 @@
         </div> \
       </div> \
       <div class="modal-footer"> \
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">' + RT.I18N.Catalog.close + '</button> \
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">' + RT.I18N.Catalog.close + '</button> \
       </div> \
     </div> \
   </div> \
