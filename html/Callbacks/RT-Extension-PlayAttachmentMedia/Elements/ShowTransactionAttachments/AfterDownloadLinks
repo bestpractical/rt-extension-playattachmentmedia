@@ -1,23 +1,19 @@
-% if ( $Name ) {
+% if ( length $Name ) {
+<span class="play-attachment-media" data-name="<% $Name %>"></span>
 <script type="text/javascript">
-    jQuery( "div.downloadattachment" ).find("a[href*='" + "<% $Href %>" + "']").each(
+    jQuery( "div.downloadattachment span.play-attachment-media" ).each(
         function() {
-            var element = makePlayAttachmentMediaElement( "<% $Href . $Name %>" );
-            if ( element.length > 0 ) {
-                jQuery(this).after(element);
-            }
+            var marker = jQuery( this );
+            var href = marker.closest( "div.downloadattachment" ).children( "a" ).first().attr( "href" );
+            marker.replaceWith( makePlayAttachmentMediaElement( href, marker.attr( "data-name" ) ) );
         }
     );
     loadPlayAttachmentMediaIcon();
 </script>
 % }
 <%ARGS>
-$Transaction
 $Attachment
-$Name => ''
-$Href => ''
 </%ARGS>
 <%INIT>
-$Name = $Attachment->Filename // '';
-$Href = 'Attachment/' . $Transaction->Id . '/' . $Attachment->Id . '/';
+my $Name = $Attachment->Filename // '';
 </%INIT>

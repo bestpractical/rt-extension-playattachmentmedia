@@ -5,11 +5,7 @@
         function() {
             var row = jQuery( this ).attr( "data-play-attachment-media", 1 );
             var href = row.find( "div.value a" ).first().attr( "href" );
-            if ( !href ) {
-                return;
-            }
-
-            var element = makePlayAttachmentMediaElement( href );
+            var element = makePlayAttachmentMediaElement( href, row.attr( "data-name" ) );
             if ( element.length > 0 ) {
                 if ( element.is( "a.playAttachmentMedia" ) ) {
                     row.find( "td.attachment-pin-indicator" ).next( "td" ).prepend( element );

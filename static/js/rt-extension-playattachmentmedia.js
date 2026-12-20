@@ -1,35 +1,36 @@
-    function makePlayAttachmentMediaElement(href) {
-        // first decode any URI or entity encodings
-        href = jQuery("<textarea>").html( decodeURIComponent(href) ).text();
-
+    // href is the attachment's link as RT rendered it. With external storage
+    // direct links it carries no filename, so the type comes from filename.
+    function makePlayAttachmentMediaElement(href, filename) {
         var element = '';
-        var regex   = /Attachment\/\d+\/(\d+)\/(.*\.)(.*)$/;
-        var match   = href.match(regex);
-        if ( match && ( match.length == 4 ) ) {
-            // check if the modal has been appended to the body yet
-            if ( ! jQuery("#playAttachmentMedia").length ) {
-                _appendModal();
-            }
+        var match   = ( filename || '' ).match(/\.([^.]+)$/);
+        if ( !href || !match ) {
+            return element;
+        }
 
-            // attachment file extension is in captured group match[3]
-            var type = _getMediaTypeForExtension(match[3]);
-            // href is decoded and may hold quotes or angle brackets from the
-            // filename, so set it with attr() rather than building HTML from it.
-            if ( type.length > 0 ) {
-                if ( type.includes("audio") ) {
-                    var audio = jQuery('<audio controls preload="metadata" style="zoom:80%;border-radius:3px;background-color:white;margin-bottom:3px;margin-top:3px;"></audio>');
-                    audio.append( jQuery('<source>').attr({ src: href, type: type }) );
-                    element = jQuery('<br />').add(audio);
-                }
-                else {
-                    element = jQuery('<a href="#" class="playAttachmentMedia" data-bs-toggle="modal" data-bs-target="#playAttachmentMedia">Play</a>');
-                    element.attr({
-                        'data-modal-href':  href,
-                        'data-modal-type':  type,
-                        'data-modal-title': match[2] + match[3]
-                    });
-                }
-            }
+        var type = _getMediaTypeForExtension(match[1]);
+        if ( type.length == 0 ) {
+            return element;
+        }
+
+        // check if the modal has been appended to the body yet
+        if ( ! jQuery("#playAttachmentMedia").length ) {
+            _appendModal();
+        }
+
+        // filename may hold quotes or angle brackets, so set values with
+        // attr() rather than building HTML from them.
+        if ( type.includes("audio") ) {
+            var audio = jQuery('<audio controls preload="metadata" style="zoom:80%;border-radius:3px;background-color:white;margin-bottom:3px;margin-top:3px;"></audio>');
+            audio.append( jQuery('<source>').attr({ src: href, type: type }) );
+            element = jQuery('<br />').add(audio);
+        }
+        else {
+            element = jQuery('<a href="#" class="playAttachmentMedia" data-bs-toggle="modal" data-bs-target="#playAttachmentMedia">Play</a>');
+            element.attr({
+                'data-modal-href':  href,
+                'data-modal-type':  type,
+                'data-modal-title': filename
+            });
         }
 
         return element;
@@ -107,11 +108,10 @@
             'show.bs.modal',
             function(e) {
                 // the specifics for this attachment are data attributes on the button opening the modal
-                // the title will be URI Component encoded
                 var button = jQuery(e.relatedTarget);
-                var title  = decodeURIComponent( button.data('modal-title') );
-                var href   = button.data('modal-href');
-                var type   = button.data('modal-type');
+                var title  = button.attr('data-modal-title');
+                var href   = button.attr('data-modal-href');
+                var type   = button.attr('data-modal-type');
 
                 jQuery(this).find('.modal-title').text(title);
                 jQuery(this).find('#playAttachmentMediaVideo video source').attr( 'src', href );

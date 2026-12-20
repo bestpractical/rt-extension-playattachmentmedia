@@ -119,16 +119,16 @@ is_deeply(
     my $row   = $rows{$evil_audio};
     my $audio = $row->find('audio');
     is( $audio->size, 1, 'Audio row with HTML in its filename has one audio player' );
-    like( $audio->first->at('source')->attr('src'), qr{/Ticket/Attachment/\d+/\d+/\Q$evil_audio\E$},
-        'Audio player keeps the filename in its source' );
+    is( $audio->first->at('source')->attr('src'), $row->at('div.value a')->attr('href'),
+        'Audio player uses the attachment link' );
 }
 
 {
     my $row  = $rows{$evil_video};
     my $play = $row->find('a.playAttachmentMedia');
     is( $play->size, 1, 'Video row with HTML in its filename has one Play link' );
-    like( $play->first->attr('data-modal-href'), qr{/Ticket/Attachment/\d+/\d+/\Q$evil_video\E$},
-        'Play link keeps the filename in its href' );
+    is( $play->first->attr('data-modal-href'), $row->at('div.value a')->attr('href'),
+        'Play link uses the attachment link' );
     is( $play->first->attr('data-modal-title'), $evil_video, 'Play link keeps the filename in its title' );
 }
 
