@@ -36,7 +36,7 @@
     function loadPlayAttachmentMediaIcon() {
         if ( playIcon.length == 0 ) {
             jQuery.ajax({
-                url: "/Helpers/PlayAttachmentMediaIcon",
+                url: RT.Config.WebPath + "/Helpers/PlayAttachmentMediaIcon",
                 timeout: 10000, /* 10 seconds */
                 success: function (response) {
                     if (response.ok) {
