@@ -8,6 +8,11 @@ use RT::Test
 
 use MIME::Entity;
 
+# RT keeps quotes and angle brackets in filenames; the players must not
+# parse them as HTML.
+my $evil_audio = q{evil"><img class="injected" src="x">.mp3};
+my $evil_video = q{evil"><img class="injected" src="x">.mp4};
+
 my $mime = MIME::Entity->build(
     Type    => 'multipart/mixed',
     From    => 'root@localhost',
@@ -30,6 +35,18 @@ $mime->attach(
     Type     => 'application/ogg',
     Filename => 'vorbis.ogg',
     Data     => 'fake ogg audio',
+    Encoding => 'base64',
+);
+$mime->attach(
+    Type     => 'audio/mpeg',
+    Filename => $evil_audio,
+    Data     => 'fake audio',
+    Encoding => 'base64',
+);
+$mime->attach(
+    Type     => 'video/mp4',
+    Filename => $evil_video,
+    Data     => 'fake video',
     Encoding => 'base64',
 );
 $mime->attach(
@@ -58,7 +75,11 @@ my $dom = $p->dom;
 
 my %rows = map { $_->attr('data-name') => $_ }
     $dom->find('div.ticket-info-attachments div.attachment-list tr[data-id]')->each;
-is_deeply( [ sort keys %rows ], [qw(clip.mp4 notes.txt song.mp3 vorbis.ogg)], 'Attachments widget lists every attachment' );
+is_deeply(
+    [ sort keys %rows ],
+    [ sort 'clip.mp4', 'notes.txt', 'song.mp3', 'vorbis.ogg', $evil_audio, $evil_video ],
+    'Attachments widget lists every attachment'
+);
 
 {
     my $row  = $rows{'clip.mp4'};
@@ -94,7 +115,26 @@ is_deeply( [ sort keys %rows ], [qw(clip.mp4 notes.txt song.mp3 vorbis.ogg)], 'A
     is( $row->find('a.playAttachmentMedia, audio')->size, 0, 'Non-media row has no player' );
 }
 
-is( $dom->find('div.downloadattachment a.playAttachmentMedia')->size, 1, 'History has a Play link for the video' );
-is( $dom->find('div.downloadattachment audio')->size, 2, 'History has an audio player for each audio file' );
+{
+    my $row   = $rows{$evil_audio};
+    my $audio = $row->find('audio');
+    is( $audio->size, 1, 'Audio row with HTML in its filename has one audio player' );
+    like( $audio->first->at('source')->attr('src'), qr{/Ticket/Attachment/\d+/\d+/\Q$evil_audio\E$},
+        'Audio player keeps the filename in its source' );
+}
+
+{
+    my $row  = $rows{$evil_video};
+    my $play = $row->find('a.playAttachmentMedia');
+    is( $play->size, 1, 'Video row with HTML in its filename has one Play link' );
+    like( $play->first->attr('data-modal-href'), qr{/Ticket/Attachment/\d+/\d+/\Q$evil_video\E$},
+        'Play link keeps the filename in its href' );
+    is( $play->first->attr('data-modal-title'), $evil_video, 'Play link keeps the filename in its title' );
+}
+
+is( $dom->find('img.injected')->size, 0, 'No filename was parsed as HTML' );
+
+is( $dom->find('div.downloadattachment a.playAttachmentMedia')->size, 2, 'History has a Play link for each video' );
+is( $dom->find('div.downloadattachment audio')->size, 3, 'History has an audio player for each audio file' );
 
 done_testing;
