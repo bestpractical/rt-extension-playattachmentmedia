@@ -27,6 +27,12 @@ $mime->attach(
     Encoding => 'base64',
 );
 $mime->attach(
+    Type     => 'application/ogg',
+    Filename => 'vorbis.ogg',
+    Data     => 'fake ogg audio',
+    Encoding => 'base64',
+);
+$mime->attach(
     Type     => 'text/plain',
     Filename => 'notes.txt',
     Data     => 'not media',
@@ -52,7 +58,7 @@ my $dom = $p->dom;
 
 my %rows = map { $_->attr('data-name') => $_ }
     $dom->find('div.ticket-info-attachments div.attachment-list tr[data-id]')->each;
-is_deeply( [ sort keys %rows ], [qw(clip.mp4 notes.txt song.mp3)], 'Attachments widget lists every attachment' );
+is_deeply( [ sort keys %rows ], [qw(clip.mp4 notes.txt song.mp3 vorbis.ogg)], 'Attachments widget lists every attachment' );
 
 {
     my $row  = $rows{'clip.mp4'};
@@ -75,11 +81,20 @@ is_deeply( [ sort keys %rows ], [qw(clip.mp4 notes.txt song.mp3)], 'Attachments 
 }
 
 {
+    # Firefox rejects video/ogg and skips the source, so .ogg must play as audio.
+    my $row   = $rows{'vorbis.ogg'};
+    my $audio = $row->find('audio');
+    is( $audio->size, 1, 'Ogg row has one audio player' );
+    is( $audio->first->at('source')->attr('type'), 'audio/ogg', 'Ogg audio player has the audio/ogg type' );
+    is( $row->find('a.playAttachmentMedia')->size, 0, 'Ogg row has no Play link' );
+}
+
+{
     my $row = $rows{'notes.txt'};
     is( $row->find('a.playAttachmentMedia, audio')->size, 0, 'Non-media row has no player' );
 }
 
 is( $dom->find('div.downloadattachment a.playAttachmentMedia')->size, 1, 'History has a Play link for the video' );
-is( $dom->find('div.downloadattachment audio')->size, 1, 'History has an audio player for the audio' );
+is( $dom->find('div.downloadattachment audio')->size, 2, 'History has an audio player for each audio file' );
 
 done_testing;
