@@ -13,18 +13,21 @@
 
             // attachment file extension is in captured group match[3]
             var type = _getMediaTypeForExtension(match[3]);
+            // href is decoded and may hold quotes or angle brackets from the
+            // filename, so set it with attr() rather than building HTML from it.
             if ( type.length > 0 ) {
                 if ( type.includes("audio") ) {
-                    element = jQuery('\
-<br />\
-<audio controls preload="metadata" style="zoom:80%;border-radius:3px;background-color:white;margin-bottom:3px;margin-top:3px;" > \
-  <source src="' + href + '" type="' + type + '"> \
-</audio>');
+                    var audio = jQuery('<audio controls preload="metadata" style="zoom:80%;border-radius:3px;background-color:white;margin-bottom:3px;margin-top:3px;"></audio>');
+                    audio.append( jQuery('<source>').attr({ src: href, type: type }) );
+                    element = jQuery('<br />').add(audio);
                 }
                 else {
-                    element = jQuery('<a href="#" class="playAttachmentMedia" data-bs-toggle="modal" data-bs-target="#playAttachmentMedia" data-modal-href="' + href + '" data-modal-type="' + type + '">Play</a>');
-                    // set title attribute to take care of encoding
-                    element.attr('data-modal-title', match[2] + match[3]);
+                    element = jQuery('<a href="#" class="playAttachmentMedia" data-bs-toggle="modal" data-bs-target="#playAttachmentMedia">Play</a>');
+                    element.attr({
+                        'data-modal-href':  href,
+                        'data-modal-type':  type,
+                        'data-modal-title': match[2] + match[3]
+                    });
                 }
             }
         }
