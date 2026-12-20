@@ -82,7 +82,7 @@
     function _appendModal() {
         jQuery("body").append('\
 <div class="modal" id="playAttachmentMedia" tabindex="-1" role="dialog"> \
-  <div class="modal-dialog" role="document""> \
+  <div class="modal-dialog" role="document"> \
     <div class="modal-content"> \
       <div class="modal-header"> \
         <h5 class="modal-title">Title</h5> \
