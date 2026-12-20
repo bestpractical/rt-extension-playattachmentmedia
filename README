@@ -6,26 +6,36 @@ DESCRIPTION
     This extension allows RT to play audio or video ticket attachments
     directly in the browser without having to download them.
 
+    Players appear in the ticket's Attachments widget and history. The
+    Attachments widget plays only the newest version of each file; to play
+    an older version listed under "Show Older", find it in the ticket
+    history.
+
     The following media format file extensions are allowed by default:
 
     flac: 'audio/flac'
-    mp3 : 'audio/mp3'
+    mp3 : 'audio/mpeg'
     mp4 : 'video/mp4'
-    ogg : 'video/ogg'
-    oga : 'video/ogg'
+    ogg : 'audio/ogg'
+    oga : 'audio/ogg'
     ogv : 'video/ogg'
-    ogx : 'video/ogg'
-    spx : 'video/ogg'
-    opus: 'video/ogg'
+    ogx : 'application/ogg'
+    spx : 'audio/ogg'
+    opus: 'audio/ogg'
     wav : 'audio/wav'
     wave: 'audio/wav'
     webm: 'video/webm'
+
+    Files ending in .ogg play in the audio player. An .ogg file that holds
+    video plays only its audio; rename it to .ogv to watch it.
 
     If you want to allow only some of these formats see the
     $PlayAttachmentMediaAllowed config option below.
 
 RT VERSION
-    Works with RT 6.0
+    Works with RT 6.0.4 and later.
+
+    For RT 6.0.0 through 6.0.3, use version 1.00.
 
 INSTALLATION
     perl Makefile.PL
@@ -50,6 +60,15 @@ CONFIGURATION
         Set( @PlayAttachmentMediaAllowed, ( qw( mp3 mp4 ) ) );
 
     include only the file extensions for formats you want to allow.
+
+TESTING
+    The tests use RT's test libraries, so point prove at the lib directory
+    of an RT install. Run them from the extension's top directory:
+
+        prove -l -I/opt/rt6/lib xt/
+
+    The tests drive a browser with Playwright. Without the Playwright Perl
+    module and Node.js they are skipped.
 
 AUTHOR
     Best Practical Solutions, LLC <modules@bestpractical.com>

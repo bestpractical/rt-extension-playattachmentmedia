@@ -1,4 +1,19 @@
 Revision history for RT-Extension-PlayAttachmentMedia
 
+1.01 2026-12-20
+ - Stop attachment filenames from injecting HTML into the media players
+ - Update for the RT 6.0.4 ticket Attachments widget; requires RT 6.0.4
+ - Ship the play icon helper, which 1.00 left out of its MANIFEST
+ - Load the play icon relative to WebPath
+ - Play Ogg audio (ogg, oga, spx, opus) as audio/ogg, which Firefox can play;
+   it skips sources typed video/ogg
+ - Play MP3 audio as audio/mpeg, its registered type, not audio/mp3
+ - Play attachments linked directly to external storage
+   ($ExternalStorageDirectLink)
+ - Open the video player for filenames that contain a %
+
+1.00 2025-06-27
+ - Update for RT 6
+
 0.01 2024-12-19
  - Initial version

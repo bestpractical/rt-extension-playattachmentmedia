@@ -3,7 +3,7 @@ use warnings;
 
 package RT::Extension::PlayAttachmentMedia;
 
-our $VERSION = '1.00';
+our $VERSION = '1.01';
 
 RT->AddJavaScript('rt-extension-playattachmentmedia.js');
 RT->AddStyleSheets('rt-extension-playattachmentmedia.css');
@@ -98,6 +98,16 @@ Control what media formats are allowed:
     Set( @PlayAttachmentMediaAllowed, ( qw( mp3 mp4 ) ) );
 
 include only the file extensions for formats you want to allow.
+
+=head1 TESTING
+
+The tests use RT's test libraries, so point C<prove> at the F<lib>
+directory of an RT install. Run them from the extension's top directory:
+
+    prove -l -I/opt/rt6/lib xt/
+
+The tests drive a browser with Playwright. Without the Playwright Perl
+module and Node.js they are skipped.
 
 =head1 AUTHOR
 

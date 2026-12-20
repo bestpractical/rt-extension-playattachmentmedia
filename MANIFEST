@@ -2,6 +2,7 @@ Changes
 html/Callbacks/RT-Extension-PlayAttachmentMedia/Elements/JavascriptConfig/Data
 html/Callbacks/RT-Extension-PlayAttachmentMedia/Elements/ShowTransactionAttachments/AfterDownloadLinks
 html/Callbacks/RT-Extension-PlayAttachmentMedia/Ticket/Elements/ShowAttachments/AfterList
+html/Helpers/PlayAttachmentMediaIcon
 inc/Module/Install.pm
 inc/Module/Install/Base.pm
 inc/Module/Install/Can.pm
@@ -22,3 +23,5 @@ META.yml
 README
 static/css/rt-extension-playattachmentmedia.css
 static/js/rt-extension-playattachmentmedia.js
+xt/external-storage.t
+xt/playwright.t
