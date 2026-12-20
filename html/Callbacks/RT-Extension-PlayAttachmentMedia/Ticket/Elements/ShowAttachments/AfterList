@@ -1,10 +1,22 @@
 <script type="text/javascript">
-    jQuery( "div.ticket-info-attachments" ).find( "div.form-check" ).each(
-        function(index) {
-            var href   = jQuery( this ).find( "a" ).attr("href");
-            var element = makePlayAttachmentMediaElement(href);
+    // Mark rows as processed so a second attachment list on the page doesn't
+    // add another player to rows that already have one.
+    jQuery( "div.ticket-info-attachments div.attachment-list tr[data-id]:not([data-play-attachment-media])" ).each(
+        function() {
+            var row = jQuery( this ).attr( "data-play-attachment-media", 1 );
+            var href = row.find( "div.value a" ).first().attr( "href" );
+            if ( !href ) {
+                return;
+            }
+
+            var element = makePlayAttachmentMediaElement( href );
             if ( element.length > 0 ) {
-                jQuery(this).append(element);
+                if ( element.is( "a.playAttachmentMedia" ) ) {
+                    row.find( "td.attachment-pin-indicator" ).next( "td" ).prepend( element );
+                }
+                else {
+                    row.find( "div.value" ).closest( "td" ).append( element );
+                }
             }
         }
     );

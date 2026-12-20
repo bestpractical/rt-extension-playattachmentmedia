@@ -17,6 +17,10 @@ RT-Extension-PlayAttachmentMedia - Allow playback of audio/video ticket attachme
 This extension allows RT to play audio or video ticket attachments directly in
 the browser without having to download them.
 
+Players appear in the ticket's Attachments widget and history. The
+Attachments widget plays only the newest version of each file; to play an
+older version listed under "Show Older", find it in the ticket history.
+
 The following media format file extensions are allowed by default:
 
 =over
@@ -52,7 +56,9 @@ C<$PlayAttachmentMediaAllowed> config option below.
 
 =head1 RT VERSION
 
-Works with RT 6.0
+Works with RT 6.0.4 and later.
+
+For RT 6.0.0 through 6.0.3, use version 1.00.
 
 =head1 INSTALLATION
 
