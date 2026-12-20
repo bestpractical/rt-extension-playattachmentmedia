@@ -31,17 +31,17 @@ The following media format file extensions are allowed by default:
 
 =item mp4 : 'video/mp4'
 
-=item ogg : 'video/ogg'
+=item ogg : 'audio/ogg'
 
-=item oga : 'video/ogg'
+=item oga : 'audio/ogg'
 
 =item ogv : 'video/ogg'
 
-=item ogx : 'video/ogg'
+=item ogx : 'application/ogg'
 
-=item spx : 'video/ogg'
+=item spx : 'audio/ogg'
 
-=item opus: 'video/ogg'
+=item opus: 'audio/ogg'
 
 =item wav : 'audio/wav'
 
@@ -50,6 +50,9 @@ The following media format file extensions are allowed by default:
 =item webm: 'video/webm'
 
 =back
+
+Files ending in .ogg play in the audio player. An .ogg file that holds
+video plays only its audio; rename it to .ogv to watch it.
 
 If you want to allow only some of these formats see the
 C<$PlayAttachmentMediaAllowed> config option below.
