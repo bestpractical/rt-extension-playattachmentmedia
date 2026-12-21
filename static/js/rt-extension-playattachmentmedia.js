@@ -57,7 +57,7 @@
 
     var _typeForExt = {
         'flac': 'audio/flac',
-        'mp3':  'audio/mp3',
+        'mp3':  'audio/mpeg',
         'mp4':  'video/mp4',
         'ogg':  'audio/ogg',
         'oga':  'audio/ogg',

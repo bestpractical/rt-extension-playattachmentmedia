@@ -27,7 +27,7 @@ The following media format file extensions are allowed by default:
 
 =item flac: 'audio/flac'
 
-=item mp3 : 'audio/mp3'
+=item mp3 : 'audio/mpeg'
 
 =item mp4 : 'video/mp4'
 
